@@ -1,0 +1,72 @@
+Risk Alert Classifier
+
+An end-to-end machine learning classification pipeline designed to act as an early-warning system for a digital banking platform, identifying high-risk customers likely to default on payments or engage in fraudulent behavior.
+
+Project Overview
+
+In financial risk modeling, datasets are heavily skewed toward low-risk customers. This project addresses severe class imbalance to build a robust predictive model that minimizes false negatives (missed high-risk accounts) while maintaining strong overall generalization.
+
+Key Features
+
+Data Preprocessing: Stratified train-test splitting and multivariate missing value imputation using KNNImputer.
+
+Imbalance Handling: Comparative evaluation of Under-Sampling, Over-Sampling, SMOTE, and ADASYN.
+
+Model Benchmarking: Baseline Logistic Regression compared against Decision Tree and Random Forest classifiers.
+
+Hyperparameter Optimization: Systematic tuning using RandomizedSearchCV and GridSearchCV.
+
+Interactive Web App: A working Streamlit dashboard for real-time customer risk prediction and metric visualization.
+
+Tech Stack
+
+Language: Python 3.8+
+
+Data & ML: pandas, numpy, scikit-learn, imbalanced-learn
+
+Visualization: matplotlib, seaborn
+
+Deployment: streamlit
+
+Project Workflow
+
+Exploratory Analysis & Prep: Feature selection, stratified splitting, and KNN imputation.
+
+Baseline Modeling: Training Logistic Regression and analyzing Type-I vs. Type-II errors via Confusion Matrices.
+
+Resampling Experiments: Mitigating class imbalance and comparing minority-class Recall, F1-Score, and AUC-ROC.
+
+Tree-Based Models & Tuning: Addressing overfitting in Decision Trees using Random Forests and cross-validated hyperparameter search.
+
+ROC Analysis & Selection: Plotting ROC curves and selecting the optimal model aligned with banking risk tolerance.
+
+Getting Started
+
+1. Install Dependencies
+
+pip install pandas numpy scikit-learn imbalanced-learn matplotlib seaborn streamlit
+
+
+2. Run the Jupyter Notebook
+
+Open and run the analysis notebook to reproduce the preprocessing, training, and evaluation steps:
+
+jupyter notebook risk_alert_classifier.ipynb
+
+
+3. Launch the Streamlit App
+
+Run the interactive prediction interface locally:
+
+streamlit run app.py
+
+
+Evaluation Metrics
+
+Because accuracy is misleading on imbalanced datasets, models are evaluated primarily on:
+
+Recall (Sensitivity): Prioritized to capture as many actual high-risk customers as possible.
+
+F1-Score: Balances precision and recall for the minority class.
+
+AUC-ROC: Measures overall class separability across classification thresholds.
