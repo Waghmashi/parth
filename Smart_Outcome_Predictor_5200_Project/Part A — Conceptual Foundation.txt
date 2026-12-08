@@ -1,0 +1,11 @@
+Part A — Conceptual Foundation
+
+1. Ensemble Learning Methods:** Ensemble learning combines predictions from multiple models. It can improve stability and generalisation because different learners may make different errors.
+
+2. Bagging, Boosting, and Voting:** Bagging trains models independently on bootstrap samples and aggregates them. Boosting trains learners sequentially, focusing on errors made earlier. Voting combines predictions from multiple fitted models using majority vote or averaged probabilities.
+
+3. Bias–Variance Trade-off:** Bias is error caused by overly simple assumptions; variance is sensitivity to the training sample. Bagging often reduces variance, while boosting can reduce bias by learning patterns missed by earlier learners.
+
+4. Voting Classifier and Stacking:** A Voting Classifier combines predictions directly (hard vote) or averages class probabilities (soft vote). Stacking trains a meta-learner on out-of-fold predictions from base models.
+
+5. AdaBoost and XGBoost:** AdaBoost increases the influence of examples misclassified by earlier weak learners. XGBoost is a regularised gradient-boosting implementation designed for efficient optimisation and strong predictive performance.
