@@ -1,0 +1,37 @@
+# Credit Card Fraud Detection: Imbalanced Classification, Threshold Optimisation & Business Cost Analysis
+
+An end-to-end Python notebook/script workflow for detecting fraudulent credit card transactions on heavily imbalanced data, comparing **Logistic Regression**, **Random Forest**, and **XGBoost**, tuning classification thresholds on the Precision–Recall curve, and evaluating net financial impact in INR (`₹`).
+
+---
+
+## Overview
+
+The pipeline takes a transaction dataset containing a `Class` target (`0` = Legitimate, `1` = Fraud), `Time`, `Amount`, and anonymized features (`V1`–`V28`), and runs through:
+
+1. **Stratified Sampling & EDA** (`SAMPLE_SIZE = 50,000`, `RANDOM_STATE = 42`)
+2. **Feature Engineering & Train/Test Split** (`80/20` stratified split, `Amount_log`, `Hour`)
+3. **Scaling & Imbalance Handling** (`StandardScaler` on engineered features; `SMOTE` and `RandomUnderSampler` at `sampling_strategy=0.10`)
+4. **Baseline & Tuned Models** (Logistic Regression variants, Random Forest, XGBoost baseline, and `RandomizedSearchCV` on PR-AUC / `average_precision`)
+5. **Threshold Optimisation** (F1-optimal threshold and `Recall >= 0.90` threshold)
+6. **Business Cost Simulation** (net benefit calculation in `₹` across candidate thresholds)
+7. **Artefact Export** (`.joblib` files for model, scaler, and feature column order)
+
+---
+
+## Project Structure & Artefacts
+
+| File / Artefact | Role |
+| :--- | :--- |
+| `creditcard.csv.csv` | Input dataset path configured in `DATA_PATH` (note the double `.csv.csv` extension in the script) |
+| `fraud_detection_model.joblib` | Saved deployment estimator (`xgb_tuned`, falling back to `xgb_baseline` or `rf_model`) |
+| `fraud_feature_scaler.joblib` | Fitted `StandardScaler` for `["Amount_log", "Hour"]` |
+| `fraud_feature_columns.joblib` | Ordered list of feature column names (`list(X.columns)`) expected at inference time |
+
+---
+
+## Prerequisites & Installation
+
+Install the required Python packages:
+
+```bash
+pip install numpy pandas matplotlib seaborn scikit-learn imbalanced-learn xgboost joblib
